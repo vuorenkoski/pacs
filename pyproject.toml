@@ -1,0 +1,7 @@
+[project]
+name = "pacs"
+version = "1.0.0"
+dependencies = ["stim", "rustworkx", "numpy"]
+
+[tool.setuptools]
+py-modules = ["pacs", "gates", "resolve_gates"]
