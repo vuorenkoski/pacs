@@ -306,7 +306,7 @@ def add_cnot_and_single_qubit_gates(
     gadget_data[active_rows, qubit2] = pauli2_new
     phase_data[active_rows] = phase
 
-def import_pacs_ct_from_stim(tableau):
+def import_pacs_ct_from_stim(tableau: stim.Tableau) -> tuple[np.ndarray, np.ndarray]:
     num_logical_qubits = len(tableau)
     gadget_data = np.zeros((num_logical_qubits*2, num_logical_qubits), dtype=np.uint8)
     phase_data = np.zeros((num_logical_qubits*2), dtype=np.uint8)
