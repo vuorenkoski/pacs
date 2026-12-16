@@ -57,6 +57,7 @@ Scripts for reproducing the benchmarks in the paper are in *benchmarks* folder.
 - 100 random clifford tableaus of each size 
 
 ### PACS without permutation
+L. Vuorenkoski (2026) PACS: Pairwise Architecture-Aware Synthesis of Clifford Circuits from Tableaus <https://arxiv.org/abs/2612.23349>
 
 ```bash
 pip install qiskit stim
@@ -65,6 +66,7 @@ python3 pacs_bm.py
 ```
 
 ### PACS with permutation
+L. Vuorenkoski (2026) PACS: Pairwise Architecture-Aware Synthesis of Clifford Circuits from Tableaus <https://arxiv.org/abs/2612.23349>
 
 ```bash
 pip install qiskit stim
@@ -122,3 +124,6 @@ pip install pytket pytket-qiskit stim
 python benchmarks/tket_bm.py 
 ```
 
+## Citation
+
+If you use PACS, please cite: *https://arxiv.org/abs/2612.23349*.
