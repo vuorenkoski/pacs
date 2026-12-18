@@ -23,6 +23,8 @@ def tableau_to_circuit(
     qubit_graph = topo.copy()
     for idx in qubit_graph.node_indices():
         qubit_graph[idx] = idx
+    apsp = rx.floyd_warshall_numpy(qubit_graph)
+    
     # Remove non-used qubits
     for g in range(num_qubits):
         remove_qubit = True
@@ -44,9 +46,6 @@ def tableau_to_circuit(
     qubit_nodes = list(qubit_graph.node_indices())
     qubit_node_set = set(qubit_nodes)
     tableau_data = (gadget_data, phase_data, removed_gadgets, removed_qubits)
-
-    # distance measure from the center
-    apsp = dict(rx.floyd_warshall(qubit_graph))
 
     # Main loop of the algorithm. We will keep removing gadget pairs until all gadget pairs 
     # are removed and all qubits are mapped.  
@@ -96,19 +95,20 @@ def tableau_to_circuit(
         perm_out[min_pair] = min_column
 
     # Correct zx in last rows last pair
-    gadget = -1
-    for g in range(num_qubits):
-        if removed_gadgets[g] == 0:
-            gadget = g
-            break
-    last_leg = qubit_nodes[0]
-    if gadget_data[gadget, last_leg] == 0b11:
-        add_gate_to_circuit_and_tableau("S", last_leg, gadget_data, phase_data, qc_out, removed_gadgets)
-    elif gadget_data[gadget, last_leg] == 0b10:
-        add_gate_to_circuit_and_tableau("H", last_leg, gadget_data, phase_data, qc_out, removed_gadgets)
-    if gadget_data[gadget+num_qubits, last_leg] == 0b11:
-        add_gate_to_circuit_and_tableau("V", last_leg, gadget_data, phase_data, qc_out, removed_gadgets)
-    perm_out[gadget] = last_leg
+    if len(qubit_nodes) > 0: 
+        gadget = -1
+        for g in range(num_qubits):
+            if removed_gadgets[g] == 0:
+                gadget = g
+                break
+        last_leg = qubit_nodes[0]
+        if gadget_data[gadget, last_leg] == 0b11:
+            add_gate_to_circuit_and_tableau("S", last_leg, gadget_data, phase_data, qc_out, removed_gadgets)
+        elif gadget_data[gadget, last_leg] == 0b10:
+            add_gate_to_circuit_and_tableau("H", last_leg, gadget_data, phase_data, qc_out, removed_gadgets)
+        if gadget_data[gadget+num_qubits, last_leg] == 0b11:
+            add_gate_to_circuit_and_tableau("V", last_leg, gadget_data, phase_data, qc_out, removed_gadgets)
+        perm_out[gadget] = last_leg
  
     # Undo phase signs
     for q in range(num_qubits):
