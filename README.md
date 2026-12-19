@@ -62,7 +62,7 @@ L. Vuorenkoski (2026) PACS: Pairwise Architecture-Aware Synthesis of Clifford Ci
 ```bash
 pip install qiskit stim
 pip install -e .
-python3 pacs_bm.py
+python3 benchmarks/pacs_bm.py
 ```
 
 ### PACS with permutation
